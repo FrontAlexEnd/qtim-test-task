@@ -1,0 +1,40 @@
+@keyframes shimmer {
+  0% {
+    background-position: -400px 0;
+  }
+
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+.article-card-skeleton {
+  width: 100%;
+  max-width: 280px;
+
+  &__image,
+  &__line {
+    background: linear-gradient(90deg, $color-light-gray 0%, #f8f8f8 50%, $color-light-gray 100%);
+    background-size: 800px 100%;
+    animation: shimmer 1.4s infinite linear;
+    border-radius: 2px;
+  }
+
+  &__image {
+    aspect-ratio: 1 / 1;
+    margin-bottom: 16px;
+  }
+
+  &__line {
+    height: 16px;
+    margin-bottom: 8px;
+
+    &--long {
+      width: 100%;
+    }
+
+    &--short {
+      width: 60%;
+    }
+  }
+}

@@ -1,29 +1,29 @@
-/* icons path */
-export const MENU_ICON_PATH = "/icons/menu.svg"
-export const CLOSE_ICON_PATH = "/icons/close.svg"
-
-/* keys */
-export const LOCAL_STORAGE_KEY = 'products'
-
-/* API-s */
-export const API = {
-    CARDS: 'https://api.dev.cwe.su/api/products/?populate=*',
-    SLIDES: 'https://api.dev.cwe.su/api/promos/?populate=*',
+export const BLOG = {
+  PAGE_SIZE: 8,
+  PREVIEW_LINES: 3,
+  IMAGE_PLACEHOLDER: '/images/article-placeholder.svg',
 } as const
 
-/* timing */
-export const TIMING = {
-    FADING_OUT: 1000,
-    LONG_FADING_OUT: 3000,
-    SHOW_SCROLL: 350
+/* алиас для composable */
+export const ARTICLE_IMAGE_PLACEHOLDER = BLOG.IMAGE_PLACEHOLDER
+
+export const CONTACT = {
+  phone: '+7 (920) 278—00—68',
+  email: 'qtim@agency.com',
+  offices: [
+    { label: 'Office in Russia', address: '139 Ruben Station Lake Drew, NM 52675' },
+    { label: 'Office in Dubai', address: '139 Ruben Station Lake Drew, NM 52675' },
+  ],
 } as const
 
-/* ENUM data-actions */
-export enum DataAction {
-    Add = 'add-one',
-    RemoveOne = 'remove-one',
-    RemoveComplitely = 'remove-completely',
-}
+export const SOCIAL_LINKS = [
+  { label: 'Facebook', href: '#' },
+  { label: 'Instagram', href: '#' },
+  { label: 'Telegram', href: '#' },
+] as const
 
-/* strings */
-export const LIMIT_TEXT = 'show text with limit'
+export const LEGAL_LINKS = [
+  { label: 'Behance', href: '#' },
+  { label: 'LinkedIn', href: '#' },
+  { label: 'Privacy Policy', href: '#' },
+] as const

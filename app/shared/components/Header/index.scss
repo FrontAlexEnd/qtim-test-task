@@ -1,190 +1,100 @@
 .header {
-    margin: 0 auto 55px;
-    position: relative;
+  padding: 29px 0;
+
+  @include vp-767 {
+    padding-block: 20px;
+  }
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
     width: 100%;
+  }
+
+  &__logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    img {
+      display: block;
+      width: 84px;
+      height: auto;
+
+      @include vp-767 {
+        width: 75px;
+      }
+    }
+  }
+
+  &__nav {
+    display: flex;
+    align-items: center;
+  }
+
+  &__nav-link {
+    font-size: 16px;
+    line-height: 24px;
+    color: $color-black;
+    transition: opacity $transition-fast-easy;
+    margin-left: 61px;
+
+    &:hover {
+      opacity: 0.6;
+    }
 
     @include vp-767 {
-        margin: 15px auto 25px;
+      display: none;
     }
+  }
 
-    &--catalog {
-        margin: 0 auto 96px;
-
-        @include vp-767 {
-            padding: 15px 0 0;
-            margin: 0 0 25px;
-        }
-    }
-
-    &__inner {
-        margin: 0 auto;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        max-width: 1248px;
-        padding: 73px 0 0;
-
-        @include vp-767 {
-            padding: 0;
-        }
-
-        &--with-border {
-            border-bottom: 1px solid $color-gray-light;
-            padding: 57px 0 21px;
-
-            @include vp-767 {
-                border: none;
-                padding: 0;
-            }
-        }
-    }
-
-    &__logo {
-        @include vp-767 {
-            width: 94px;
-        }
-    }
-
-    &__right {
-        display: flex;
-        align-items: center;
-    }
-
-    &__menu {
-        position: relative;
-
-        &::before {
-            position: absolute;
-            content: '';
-            right: -4px;
-            border: 1px solid $color-dark-gray;
-            height: 17px;
-            top: 42%;
-            transform: translateY(-50%);
-
-            @include vp-767 {
-                display: none;
-            }
-        }
-
-        &-link {
-            font-size: 16px;
-            line-height: 27px;
-            margin-right: 76px;
-            position: relative;
-
-            &--active::before {
-                position: absolute;
-                content: "";
-                border-bottom: 3px solid $color-black;
-                width: 100%;
-                bottom: -22px;
-            }
-        }
-    }
-
-    &__actions {
-        margin-left: 80px;
-        gap: 39px;
-        display: flex;
-
-        @include vp-767 {
-            margin-left: auto;
-            gap: 18px;
-        }
-
-        &-burger-menu {
-            width: 20px;
-            height: 20px;
-        }
-
-        &-basket {
-            position: relative;
-
-            @include vp-767 {
-                width: 18px;
-                height: 18px;
-            }
-
-            &-counter {
-                padding: 2px 3px;
-                display: flex;
-                aspect-ratio: 1 / 1;
-                align-items: center;
-                position: absolute;
-                top: -38%;
-                left: 70%;
-                font-family: $ff-allerta-stencil;
-                font-size: 10px;
-                line-height: 0.54em;
-                border: 1px solid $color-black;
-                border-radius: 50%;
-                z-index: 2;
-                background-color: $color-white;
-
-                @include vp-767 {
-                    font-size: 8px;
-                    left: 10px;
-                    top: -2px;
-                }
-            }
-        }
-
-        &-profile {
-            @include vp-767 {
-                width: 18px;
-                height: 20px;
-            }
-        }
-    }
-}
-
-.burger-menu {
-    display: none;
-    font-size: 20px;
-    line-height: 26px;
-    overflow-y: auto;
+  &__lang {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border: 2px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    margin-left: 91px;
+    padding: 11px;
 
     @include vp-767 {
-        &--active {
-            padding: 10px 34px 0 0;
-            position: fixed;
-            top: 55px;
-            left: 15px;
-            z-index: 15;
-            background-color: $color-white;
-            display: flex;
-            flex-direction: column;
-            height: 100vh;
-            width: 100%;
-        }
-
-        &__top {
-            display: inline-flex;
-            flex-direction: column;
-            padding: 0 0 16px;
-            margin: 0 0 24px;
-            border-bottom: 1px solid $color-gray-light;
-        }
-
-        &__link {
-            display: flex;
-            gap: 10px;
-            align-items: center;
-            margin: 0 0 23px;
-            width: fit-content;
-
-            img {
-                width: 19px;
-                height: 19px;
-            }
-        }
+      margin-left: 20px;
     }
-}
 
-/* on/off scroll when show modal window */
-body.open-modal-window {
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 17px 30px;
+    background-color: #000000;
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 18px;
+    line-height: 1;
+    white-space: nowrap;
+    transition: opacity 0.2s ease-in-out;
+    margin-left: 16px;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
     @include vp-767 {
-        overflow: hidden;
+      padding: 10px 16px;
+      font-size: 14px;
     }
+  }
 }

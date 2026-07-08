@@ -1,0 +1,50 @@
+@keyframes shimmer {
+  0% {
+    background-position: -600px 0;
+  }
+
+  100% {
+    background-position: 600px 0;
+  }
+}
+
+.article-detail-skeleton {
+  padding-top: 24px;
+  padding-bottom: 80px;
+
+  &__title,
+  &__image,
+  &__label,
+  &__line {
+    background: linear-gradient(90deg, $color-light-gray 0%, #f8f8f8 50%, $color-light-gray 100%);
+    background-size: 1200px 100%;
+    animation: shimmer 1.4s infinite linear;
+    border-radius: 2px;
+  }
+
+  &__title {
+    height: 64px;
+    max-width: 700px;
+    margin-bottom: 40px;
+  }
+
+  &__image {
+    aspect-ratio: 16 / 7;
+    margin-bottom: 40px;
+  }
+
+  &__label {
+    width: 60px;
+    height: 20px;
+    margin-bottom: 16px;
+  }
+
+  &__line {
+    height: 16px;
+    margin-bottom: 12px;
+
+    &--short {
+      width: 70%;
+    }
+  }
+}

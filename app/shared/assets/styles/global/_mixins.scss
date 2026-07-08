@@ -11,9 +11,3 @@
         @content;
     }
 }
-
-@mixin min-width-768 {
-    @media (min-width: 768px) {
-        @content;
-    }
-}

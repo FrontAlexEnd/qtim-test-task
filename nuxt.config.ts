@@ -7,17 +7,17 @@ export default defineNuxtConfig({
     '~/components'
   ],
   css: [
-    './shared/assets/styles/style.scss'
+    '~/shared/assets/styles/style.scss'
   ],
 
   /* автоимпорты: */
   imports: {
     /* директории с логикой .ts */
     dirs: [
-      './shared/helpers/**',
-      './shared/composables/**',
-      './shared/stores/**',
-      './shared/types/',
+      '~/shared/helpers/**',
+      '~/shared/types/',
+      '~/components/blog/api/**',
+      '~/components/blog/composables/**',
     ]
   },
   vite: {
@@ -44,7 +44,6 @@ export default defineNuxtConfig({
     compatibilityVersion: 4,
   },
   modules: [
-    '@pinia/nuxt',
     '@vueuse/nuxt'
   ],
   compatibilityDate: '2025-07-15',
