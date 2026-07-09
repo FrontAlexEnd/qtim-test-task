@@ -31,13 +31,6 @@ export default defineNuxtConfig({
         }
       }
     },
-    /* постоянное отслеживание изменений и обновление */
-    server: {
-      watch: {
-        usePolling: true,
-        interval: 100
-      }
-    }
   },
 
   future: {
