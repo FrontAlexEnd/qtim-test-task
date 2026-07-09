@@ -24,7 +24,7 @@ const emit = defineEmits<{
     </button>
 
     <button type="button" class="pagination__btn pagination__btn--arrow" aria-label="Next page"
-      v-if="currentPage < totalPages"
+      :disabled="currentPage >= totalPages"
       @click="emit('next')"
     >
       <svg width="8" height="14" aria-hidden="true">

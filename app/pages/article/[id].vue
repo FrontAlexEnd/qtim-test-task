@@ -4,7 +4,7 @@ import { getPostById } from '~/components/blog/api/getPostById'
 const route = useRoute()
 const postId = computed(() => route.params.id as string)
 
-const { data: post, pending, error } = await useAsyncData(
+const { data: post, pending, error } = useLazyAsyncData(
   () => `post-${postId.value}`,
   () => getPostById(postId.value),
   { watch: [postId] },
@@ -18,6 +18,11 @@ watch(error, (err) => {
 </script>
 
 <template>
-  <BlogArticleDetailSkeleton v-if="pending" />
-  <BlogArticleDetail v-else-if="post" :post="post" />
+  <BlogArticleDetailSkeleton 
+    v-if="pending" 
+  />
+  <BlogArticleDetail 
+    v-else-if="post" 
+    :post="post" 
+  />
 </template>

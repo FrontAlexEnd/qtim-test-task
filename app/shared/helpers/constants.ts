@@ -1,10 +1,9 @@
 export const BLOG = {
   PAGE_SIZE: 8,
-  PREVIEW_LINES: 3,
   IMAGE_PLACEHOLDER: '/images/article-placeholder.svg',
 } as const
 
-/* алиас для composable */
+/* заглушка для composable */
 export const ARTICLE_IMAGE_PLACEHOLDER = BLOG.IMAGE_PLACEHOLDER
 
 export const CONTACT = {

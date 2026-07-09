@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import type { Post } from '~/shared/types/post'
 import { useImageFallback } from '~/components/blog/composables/useImageFallback'
 
 const props = defineProps<{

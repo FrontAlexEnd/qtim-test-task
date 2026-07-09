@@ -1,10 +1,10 @@
 import { ARTICLE_IMAGE_PLACEHOLDER } from '~/shared/helpers/constants'
 
 /* подмена битого URL на заглушку */
-export function useImageFallback(source: MaybeRefOrGetter<string>) {
-  const src = ref(toValue(source))
+export function useImageFallback(getImage: () => string) {
+  const src = ref(getImage())
 
-  watch(() => toValue(source), (value) => {
+  watch(getImage, (value) => {
     src.value = value
   })
 
@@ -13,6 +13,6 @@ export function useImageFallback(source: MaybeRefOrGetter<string>) {
       src.value = ARTICLE_IMAGE_PLACEHOLDER
     }
   }
-
+  
   return { src, onError }
 }

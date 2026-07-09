@@ -1,8 +1,11 @@
 .footer {
   margin-top: auto;
   margin-inline: -$layout-padding-x;
-  padding: 80px $layout-padding-x 0;
+  padding: 136px $layout-padding-x 0;
   background-color: $color-lavender;
+  overflow: hidden;
+  box-shadow: 0 0 0 100vmax $color-lavender;
+  clip-path: inset(0 -100vmax);
 
   @include vp-767 {
     margin-inline: -$layout-padding-x-mobile;
@@ -16,7 +19,7 @@
     width: 100%;
     max-width: $content-max-width;
     margin-inline: auto;
-    padding-bottom: 64px;
+    padding-bottom: 107px;
 
     @include vp-767 {
       grid-template-columns: 1fr;
@@ -27,27 +30,25 @@
 
   &__label {
     display: block;
-    margin-bottom: 16px;
-    font-size: 16px;
+    margin-bottom: 46px;
+    font-size: 14px;
     line-height: 24px;
     color: $color-black;
   }
 
   &__heading {
     margin: 0;
-    font-weight: 500;
-    font-size: 80px;
-    line-height: 88px;
+    font-weight: 400;
+    font-size: 104px;
+    line-height: 1.07em;
+    letter-spacing: -4px;
     color: $color-black;
-
-    @media (max-width: $vp-tablet) {
-      font-size: 56px;
-      line-height: 64px;
-    }
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 12px; 
 
     @include vp-767 {
-      font-size: 40px;
-      line-height: 48px;
+      font-size: 70px;
     }
   }
 
@@ -60,8 +61,15 @@
   &__contacts {
     display: flex;
     flex-direction: column;
-    gap: 32px;
-    padding-top: 40px;
+    gap: 33px;
+    padding-top: 77px;
+    margin-left: 200px;
+    max-width: 152px;
+    width: 100%;
+
+    @include vp-1000 {
+      margin-left: 50px;
+    }
 
     @include vp-767 {
       padding-top: 0;
@@ -70,12 +78,11 @@
 
   &__contact-group {
     position: relative;
-    padding-right: 48px;
   }
 
   &__contact-label {
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 14px;
     font-size: 14px;
     line-height: 20px;
     color: $color-dark-gray;
@@ -83,58 +90,72 @@
 
   &__contact-value {
     display: block;
-    font-size: 16px;
-    line-height: 24px;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    line-height: 120%;
     color: $color-black;
+    margin-bottom: 7px;
 
     &--address {
-      margin: 0;
+      margin-bottom: 13px;
       max-width: 280px;
     }
   }
 
   &__location-btn {
-    position: absolute;
-    top: 0;
-    right: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 32px;
+    height: 32px;
     border-radius: 50%;
     background-color: $color-black;
+    transition: opacity $transition-fast-easy;
+
+    &:hover {
+      opacity: 0.7;
+    }
+
+    svg {
+      width: 12px;
+      height: 12px;
+    }
   }
 
   &__bottom {
     position: relative;
     display: grid;
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 220px;
     align-items: end;
     width: 100%;
     max-width: $content-max-width;
     margin-inline: auto;
-    padding-bottom: 80px;
-    min-height: 120px;
+    min-height: 211px;
+    padding-bottom: 27px;
+
+    @include vp-1000 {
+      column-gap: 270px;
+      min-height: 162px;
+    }
 
     @include vp-767 {
-      grid-template-columns: 1fr;
-      gap: 24px;
-      padding-bottom: 100px;
+      column-gap: 160px;
+      min-height: 80px;
+      padding-bottom: 20px;
     }
   }
 
   &__links {
+    position: relative;
+    z-index: 1;
     display: flex;
-    gap: 24px;
+    min-width: 0;
+    gap: 32px;
     flex-wrap: wrap;
 
     &--right {
       justify-content: flex-end;
-
-      @include vp-767 {
-        justify-content: flex-start;
-      }
     }
   }
 
@@ -142,6 +163,9 @@
     font-size: 14px;
     line-height: 20px;
     color: $color-black;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
     transition: opacity $transition-fast-easy;
 
     &:hover {
@@ -153,30 +177,39 @@
     position: absolute;
     left: 50%;
     bottom: 0;
-    transform: translateX(-50%);
+    z-index: 0;
+    transform: translate(-50%, 50%);
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    width: 160px;
-    height: 80px;
-    padding-top: 20px;
+    width: 358px;
+    height: 352px;
+    padding-top: 124px;
     background-color: $color-black;
     color: $color-white;
-    border-radius: 160px 160px 0 0;
-    font-size: 20px;
+    border-radius: 50%;
+    font-size: 28px;
     font-weight: 500;
     line-height: 1;
+    cursor: pointer;
     transition: opacity $transition-fast-easy;
 
     &:hover {
-      opacity: 0.85;
+      opacity: 0.7;
+    }
+
+    @include vp-1000 {
+      width: 260px;
+      height: 260px;
+      padding-top: 62px;
+      font-size: 24px;
     }
 
     @include vp-767 {
-      width: 120px;
-      height: 60px;
-      padding-top: 14px;
-      font-size: 16px;
+      width: 130px;
+      height: 130px;
+      padding-top: 38px;
+      font-size: 18px;
     }
   }
 }

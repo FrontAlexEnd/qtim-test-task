@@ -3,13 +3,18 @@ import { getPosts } from '~/components/blog/api/getPosts'
 import { BLOG } from '~/shared/helpers/constants'
 import { usePostsPagination } from '~/components/blog/composables/usePostsPagination'
 
-const { data: posts, pending } = await useAsyncData('posts', () => getPosts(), {
+const { data: posts, pending } = useLazyAsyncData('posts', () => getPosts(), {
   default: () => [],
 })
 
 const postsRef = computed(() => posts.value ?? [])
-const { currentPage, totalPages, paginatedPosts, visiblePages, setPage, nextPage } =
-  usePostsPagination(postsRef)
+const { currentPage, 
+        totalPages, 
+        paginatedPosts, 
+        visiblePages, 
+        setPage, 
+        nextPage 
+} = usePostsPagination(postsRef)
 </script>
 
 <template>
@@ -18,7 +23,6 @@ const { currentPage, totalPages, paginatedPosts, visiblePages, setPage, nextPage
       Articles
     </h1>
 
-
     <div class="articles-page__list">
       <template v-if="pending">
         <BlogArticleCardSkeleton
@@ -26,7 +30,6 @@ const { currentPage, totalPages, paginatedPosts, visiblePages, setPage, nextPage
           :key="n"
         />
       </template>
-
 
       <template v-else>
         <BlogArticleCard

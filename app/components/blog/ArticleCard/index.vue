@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import type { Post } from '~/shared/types/post'
 import { useImageFallback } from '~/components/blog/composables/useImageFallback'
 
 const props = defineProps<{
   post: Post
 }>()
 
+/* браузер, если не получает src (404, битый URL, таймаут) - запускает onError */
 const { src, onError } = useImageFallback(() => props.post.image)
 </script>
 
@@ -16,7 +16,6 @@ const { src, onError } = useImageFallback(() => props.post.image)
         <div class="article-card__image-wrap">
           <img
             class="article-card__image"
-            loading="lazy"
             :src="src"
             :alt="post.title"
             @error="onError"
